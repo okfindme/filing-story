@@ -380,6 +380,12 @@ export function createChartCard({ series, metric, heading, helperText, onJumpToN
       ? `Bar chart of annual revenue from FY ${firstFY} to FY ${lastFY}. Gaps are shown as No data.`
       : `Bar chart of annual profit and loss from FY ${firstFY} to FY ${lastFY}. Losses extend below the zero line.`;
 
+  const scrollHint = document.createElement('p');
+  scrollHint.className = 'chart-scroll-hint';
+  scrollHint.textContent = '← Swipe sideways to see earlier years →';
+  scrollHint.hidden = true;
+  card.appendChild(scrollHint);
+
   const scrollBox = document.createElement('div');
   scrollBox.className = 'chart-scroll';
   scrollBox.tabIndex = 0;
@@ -452,7 +458,9 @@ export function createChartCard({ series, metric, heading, helperText, onJumpToN
   card.appendChild(tableView);
 
   const scrollToLatest = () => {
-    if (scrollBox.scrollWidth > scrollBox.clientWidth) {
+    const overflows = scrollBox.scrollWidth > scrollBox.clientWidth;
+    scrollHint.hidden = !overflows;
+    if (overflows) {
       scrollBox.scrollLeft = scrollBox.scrollWidth;
     }
   };
@@ -461,6 +469,7 @@ export function createChartCard({ series, metric, heading, helperText, onJumpToN
     const showingTable = !tableView.hidden;
     tableView.hidden = showingTable;
     scrollBox.hidden = !showingTable;
+    scrollHint.hidden = !showingTable || scrollBox.scrollWidth <= scrollBox.clientWidth;
     toggleBtn.textContent = showingTable ? 'View as table' : 'View as chart';
     toggleBtn.setAttribute('aria-pressed', String(!showingTable));
     if (showingTable) {

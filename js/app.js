@@ -475,6 +475,14 @@ function bindEvents() {
     }
   });
 
+  window.addEventListener('resize', () => {
+    els.chartsGrid.querySelectorAll('.chart-card').forEach((card) => {
+      if (typeof card.scrollToLatest === 'function') {
+        card.scrollToLatest();
+      }
+    });
+  });
+
   els.showStoryBtn.addEventListener('click', () => {
     applyRawInput(els.jsonTextarea.value);
   });
