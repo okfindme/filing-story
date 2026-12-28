@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Company Filing Story</title>
+  <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="header-brand">
+        <span class="site-title">Company Filing Story</span>
+      </div>
+      <button type="button" id="open-input-btn" class="btn btn-primary">
+        Try another file
+      </button>
+    </div>
+  </header>
+
+  <main id="main-content" class="container main-content">
+    <div id="dataset-banner" class="notice-banner" role="note" hidden>
+      <span class="banner-icon" aria-hidden="true">i</span>
+      <span id="dataset-banner-text"></span>
+    </div>
+
+    <div id="load-error" class="error-banner" role="alert" hidden></div>
+
+    <section class="page-section summary-section" aria-labelledby="company-name">
+      <div class="company-row">
+        <div id="company-initials" class="company-initials" aria-hidden="true"></div>
+        <div class="company-heading-group">
+          <h1 id="company-name" class="company-name">Loading company story…</h1>
+          <div class="company-meta-row">
+            <span id="filing-count" class="meta-text"></span>
+            <a id="check-count-link" class="check-pill" href="#data-notes" hidden></a>
+          </div>
+        </div>
+      </div>
+
+      <p id="verdict-text" class="verdict"></p>
+    </section>
+
+    <section class="page-section figures-section" aria-label="Key figures">
+      <div id="key-figures-grid" class="figures-grid"></div>
+    </section>
+
+    <section class="page-section charts-section" aria-labelledby="charts-heading">
+      <div class="section-header">
+        <h2 id="charts-heading" class="section-heading">Revenue and profit by year</h2>
+        <p class="section-helper">Every financial year from first to last, including missing years.</p>
+      </div>
+      <div id="charts-grid" class="charts-grid"></div>
+    </section>
+
+    <section class="page-section timeline-section" aria-labelledby="timeline-heading">
+      <div class="section-header">
+        <h2 id="timeline-heading" class="section-heading">Company timeline</h2>
+        <p class="section-helper">Oldest financial year first (April to March). Every line links back to its filing.</p>
+      </div>
+      <div class="timeline-actions timeline-actions-top">
+        <button type="button" id="toggle-years-btn" class="btn btn-secondary" hidden>
+          Show earlier years
+        </button>
+      </div>
+      <div id="timeline-list" class="timeline-list"></div>
+    </section>
+
+    <section id="data-notes" class="page-section notes-section" aria-labelledby="notes-heading" tabindex="-1">
+      <div class="section-header">
+        <h2 id="notes-heading" class="section-heading">What we fixed or could not verify</h2>
+        <p class="section-helper">We never change data silently or invent a missing figure.</p>
+      </div>
+      <div id="notes-list" class="notes-list"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>Student project. Not affiliated with FileSure.</p>
+      <p class="footer-note">All processing happens in your browser. No data is uploaded.</p>
+    </div>
+  </footer>
+
+  <!-- Input panel: full screen on phone, centred dialog on laptop -->
+  <div id="input-backdrop" class="modal-backdrop" hidden>
+    <div
+      id="input-dialog"
+      class="modal-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="input-dialog-title"
+      aria-describedby="input-privacy-note"
+    >
+      <div class="modal-header">
+        <h2 id="input-dialog-title" class="section-heading">Try another file</h2>
+        <button type="button" id="close-input-btn" class="btn btn-ghost btn-icon" aria-label="Close panel">
+          <span aria-hidden="true">×</span>
+        </button>
+      </div>
+
+      <p id="input-privacy-note" class="privacy-note">
+        Your file is read in the browser and never uploaded.
+      </p>
+
+      <div class="input-field">
+        <label for="json-textarea" class="field-label">Paste the filing data (JSON) here</label>
+        <textarea
+          id="json-textarea"
+          class="json-textarea"
+          rows="10"
+          spellcheck="false"
+          placeholder='{"company": "Example Pvt Ltd", "filings": [...]}'
+        ></textarea>
+      </div>
+
+      <div class="file-upload-row">
+        <label for="json-file-input" class="btn btn-secondary file-picker-label">
+          Choose a .json file
+        </label>
+        <input type="file" id="json-file-input" class="visually-hidden" accept=".json,application/json">
+        <span id="selected-file-name" class="file-name">No file selected</span>
+      </div>
+
+      <p id="input-error" class="input-error" role="alert" hidden></p>
+
+      <div class="modal-actions">
+        <button type="button" id="show-story-btn" class="btn btn-primary">Show story</button>
+        <button type="button" id="reset-sample-btn" class="btn btn-secondary">Reset to sample</button>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>
