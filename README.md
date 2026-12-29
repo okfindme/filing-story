@@ -6,8 +6,7 @@ Built with plain HTML, CSS, and JavaScript (ES modules). No frameworks, build st
 
 ## Live link
 
-Add your GitHub Pages URL after deploying, for example:
-`https://okfindme.github.io/filing-story/`
+https://okfindme.github.io/filing-story/
 
 
 ## License & Usage
