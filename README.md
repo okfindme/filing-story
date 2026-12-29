@@ -7,7 +7,20 @@ Built with plain HTML, CSS, and JavaScript (ES modules). No frameworks, build st
 ## Live link
 
 Add your GitHub Pages URL after deploying, for example:
-`https://<username>.github.io/filing-story/`
+`https://okfindme.github.io/filing-story/`
+
+
+## License & Usage
+
+This project is provided publicly for assessment and
+evaluation purposes only.
+
+All rights are reserved by the author. Commercial use,
+redistribution, modification, or reuse of this project's
+source code requires prior written permission.
+
+See the [LICENSE](LICENSE) file for details.
+
 
 ## What the page does
 
